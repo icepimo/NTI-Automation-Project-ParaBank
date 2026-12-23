@@ -1,6 +1,0 @@
-target/
-.idea/
-*.iml
-test-output/
-allure-results/
-*.log
