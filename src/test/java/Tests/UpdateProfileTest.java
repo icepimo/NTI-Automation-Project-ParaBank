@@ -11,7 +11,7 @@ public class UpdateProfileTest extends BaseTest {
     public void UpdateProfileTest() throws InterruptedException {
 
         // Login
-        SignInPage signIn = new SignInPage(driver, wait);
+        SignInPage signIn = new SignInPage(driver);
 
         signIn.customerLogin("mmmmmm", "123456");
         Thread.sleep(2000);
@@ -21,7 +21,7 @@ public class UpdateProfileTest extends BaseTest {
         Thread.sleep(2000);
 
         // Update Profile
-        UpdateProfilePage updateProfile = new UpdateProfilePage(driver, wait);
+        UpdateProfilePage updateProfile = new UpdateProfilePage(driver);
 
         updateProfile.UpdateProfile(
                 "Mohamed",

@@ -11,13 +11,13 @@ public class BillPayTest extends BaseTest {
     @Test
     public void BillPayWithValidData() {
 
-        SignInPage signIn = new SignInPage(driver, wait);
+        SignInPage signIn = new SignInPage(driver);
 
         signIn.customerLogin("mmmmmm", "123456");
 
         driver.get("https://parabank.parasoft.com/parabank/billpay.htm");
 
-        BillPayPage billPay = new BillPayPage(driver, wait);
+        BillPayPage billPay = new BillPayPage(driver);
 
         billPay.PayBill(
                 "mmmmm",

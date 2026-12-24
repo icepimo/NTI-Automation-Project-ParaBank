@@ -7,8 +7,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class SignUpPage extends  BasePage{
 
-    public SignUpPage(WebDriver driver, WebDriverWait wait) {
-        super(driver, wait);
+    public SignUpPage(WebDriver driver) {
+        super(driver);
     }
 
 @FindBy(xpath = "//*[@id=\"loginPanel\"]/p[2]/a")

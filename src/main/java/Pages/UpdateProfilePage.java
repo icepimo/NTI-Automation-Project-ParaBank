@@ -35,8 +35,8 @@ public class UpdateProfilePage extends BasePage {
     private WebElement UpdateProfileButton;
 
     // Constructor
-    public UpdateProfilePage(WebDriver driver, WebDriverWait wait) {
-        super(driver, wait);
+    public UpdateProfilePage(WebDriver driver) {
+        super(driver);
     }
 
     // Update Profile Method

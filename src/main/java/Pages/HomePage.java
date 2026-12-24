@@ -13,32 +13,32 @@ public class HomePage extends  BasePage {
     @FindBy(xpath = "//h1[@class='title']")
             private WebElement First_name_welcome_message;
 
-    @FindBy(linkText = "openaccount.htm")
+    @FindBy(linkText = "Open New Account")
             private WebElement Open_account_link;
 
-    @FindBy(linkText = "overview.htm")
+    @FindBy(linkText = "Accounts Overview")
             private WebElement Overview_link;
 
-    @FindBy(linkText = "transfer.htm")
+    @FindBy(linkText = "Transfer Funds")
             private WebElement Transfer_link;
 
-    @FindBy(linkText = "billpay.htm")
+    @FindBy(linkText = "Bill Pay")
             private WebElement Bill_pay_link;
 
-    @FindBy(linkText = "findtrans.htm")
+    @FindBy(linkText = "Find Transactions")
             private WebElement Find_trans_link;
 
-    @FindBy(linkText = "updateprofile.htm")
+    @FindBy(linkText = "Update Contact Info")
             private WebElement Update_profile_link;
 
-    @FindBy(linkText = "requestloan.htm")
+    @FindBy(linkText = "Request Loan")
             private WebElement Request_loan_link;
 
-    @FindBy(linkText = "logout.htm")
+    @FindBy(linkText = "Log Out")
             private WebElement Logout_link;
 
-    HomePage(WebDriver driver, WebDriverWait wait){
-        super(driver,wait);
+   public HomePage(WebDriver driver){
+        super(driver);
     }
 
     public  String getFullWelcomeMessage(){

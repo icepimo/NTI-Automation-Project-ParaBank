@@ -4,7 +4,6 @@ package Pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class BillPayPage extends BasePage {
 
@@ -41,8 +40,8 @@ public class BillPayPage extends BasePage {
     @FindBy(xpath = "//*[@id=\"billpayForm\"]/form/table/tbody/tr[14]/td[2]/input")
     private WebElement SendPaymentButton;
 
-    public BillPayPage(WebDriver driver, WebDriverWait wait) {
-        super(driver, wait);
+    public BillPayPage(WebDriver driver) {
+        super(driver);
     }
 
     public void PayBill(String name, String address, String city,

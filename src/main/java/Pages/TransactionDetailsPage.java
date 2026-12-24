@@ -3,7 +3,6 @@ package Pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class TransactionDetailsPage extends BasePage {
 
@@ -22,7 +21,7 @@ public class TransactionDetailsPage extends BasePage {
     @FindBy(xpath = "//*[@id=\"rightPanel\"]/table/tbody/tr[5]/td[2]")
         private WebElement transactionAmount;
 
-    public  TransactionDetailsPage(WebDriver driver, WebDriverWait wait) {
+    public  TransactionDetailsPage(WebDriver driver) {
         super(driver);
     }
 
