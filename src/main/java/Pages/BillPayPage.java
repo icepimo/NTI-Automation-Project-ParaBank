@@ -23,7 +23,7 @@ public class BillPayPage extends BasePage {
     @FindBy(xpath = "//*[@id=\"billpayForm\"]/form/table/tbody/tr[5]/td[2]/input")
     private WebElement ZipCode;
 
-    @FindBy(xpath = "//*[@id=\"75a3fa30-74cb-413d-9433-894411bbcb6b\"]")
+    @FindBy(name = "payee.phoneNumber")
     private WebElement PhoneNumber;
 
     @FindBy(xpath = "//*[@id=\"billpayForm\"]/form/table/tbody/tr[8]/td[2]/input")
