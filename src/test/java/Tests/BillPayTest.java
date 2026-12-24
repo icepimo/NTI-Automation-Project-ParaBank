@@ -20,7 +20,7 @@ public class BillPayTest extends BaseTest {
         BillPayPage billPay = new BillPayPage(driver, wait);
 
         billPay.PayBill(
-                "Ahmed",
+                "mmmmm",
                 "6 October",
                 "Giza",
                 "Giza",
