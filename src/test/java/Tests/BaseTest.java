@@ -30,7 +30,7 @@ public class BaseTest {
 
     }
 
-    @AfterMethod
+   @AfterMethod
 
     public void Stop(){
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));

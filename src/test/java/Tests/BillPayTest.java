@@ -43,7 +43,8 @@ public class BillPayTest extends BaseTest {
                 "Giza", "12511", "01012345678",
                 "123456", "123456", "25.50");
 
-        Assert.assertEquals(billPay.getConfirmationMessage(),
+        Assert.assertEquals(
+                billPay.getConfirmationMessage(),
                 "Bill Payment Complete");
     }
 
@@ -58,7 +59,8 @@ public class BillPayTest extends BaseTest {
                 "Giza", "12511", "01012345678",
                 "123456", "123456", "1");
 
-        Assert.assertEquals(billPay.getConfirmationMessage(),
+        Assert.assertEquals(
+                billPay.getConfirmationMessage(),
                 "Bill Payment Complete");
     }
 
@@ -73,7 +75,8 @@ public class BillPayTest extends BaseTest {
                 "Giza", "12511", "01012345678",
                 "123456", "123456", "100");
 
-        Assert.assertEquals(billPay.getConfirmationMessage(),
+        Assert.assertEquals(
+                billPay.getConfirmationMessage(),
                 "Bill Payment Complete");
     }
 
@@ -88,7 +91,8 @@ public class BillPayTest extends BaseTest {
                 "Cairo", "11511", "01112345678",
                 "654321", "654321", "30");
 
-        Assert.assertEquals(billPay.getConfirmationMessage(),
+        Assert.assertEquals(
+                billPay.getConfirmationMessage(),
                 "Bill Payment Complete");
     }
 
@@ -103,7 +107,8 @@ public class BillPayTest extends BaseTest {
                 "Giza", "12511", "01012345678",
                 "123456", "123456", "50");
 
-        Assert.assertTrue(driver.getPageSource().contains("Ahmed"));
+        Assert.assertTrue(
+                driver.getPageSource().contains("Ahmed"));
     }
 
     @Test
@@ -117,7 +122,8 @@ public class BillPayTest extends BaseTest {
                 "Giza", "12511", "01012345678",
                 "123456", "123456", "75");
 
-        Assert.assertTrue(driver.getPageSource().contains("75"));
+        Assert.assertTrue(
+                driver.getPageSource().contains("75"));
     }
 
     @Test
