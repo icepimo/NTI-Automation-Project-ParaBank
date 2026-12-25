@@ -59,7 +59,7 @@ public class AccountOverviewTest extends BaseTest{
         homePage.clickOpenAccountLink();
 
         OpenNewAccountPage openNewAccountPage =new OpenNewAccountPage(driver);
-        openNewAccountPage.open_new_account();
+        openNewAccountPage.open_new_account(1,1);
 
 
         homePage.clickOverviewLink();
@@ -78,7 +78,7 @@ public class AccountOverviewTest extends BaseTest{
         homePage.clickOpenAccountLink();
 
         OpenNewAccountPage openNewAccountPage =new OpenNewAccountPage(driver);
-        openNewAccountPage.open_new_account();
+        openNewAccountPage.open_new_account(1,1);
         String accountId= openNewAccountPage.Get_Id();
 
         homePage.clickOverviewLink();
@@ -98,7 +98,7 @@ public class AccountOverviewTest extends BaseTest{
         homePage.clickOpenAccountLink();
 
         OpenNewAccountPage openNewAccountPage =new OpenNewAccountPage(driver);
-        openNewAccountPage.open_new_account();
+        openNewAccountPage.open_new_account(1,1);
         String accountId= openNewAccountPage.Get_Id();
 
 
@@ -120,7 +120,7 @@ public class AccountOverviewTest extends BaseTest{
 
 
         OpenNewAccountPage openNewAccountPage =new OpenNewAccountPage(driver);
-        openNewAccountPage.open_new_account();
+        openNewAccountPage.open_new_account(1,1);
         String accountId= openNewAccountPage.Get_Id();
 
 

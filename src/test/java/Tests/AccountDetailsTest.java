@@ -37,7 +37,7 @@ public class AccountDetailsTest extends BaseTest{
         homePage.clickOpenAccountLink();
 
         OpenNewAccountPage openNewAccountPage = new OpenNewAccountPage(driver);
-        openNewAccountPage.open_new_account();
+        openNewAccountPage.open_new_account(1,1);
 
         AccountDetailsPage detailsPage = new AccountDetailsPage(driver);
 
@@ -57,7 +57,7 @@ public class AccountDetailsTest extends BaseTest{
         homePage.clickOpenAccountLink();
 
         OpenNewAccountPage openNewAccountPage = new OpenNewAccountPage(driver);
-        openNewAccountPage.open_new_account();
+        openNewAccountPage.open_new_account(1,1);
 
         AccountDetailsPage detailsPage = new AccountDetailsPage(driver);
 
@@ -78,7 +78,7 @@ public class AccountDetailsTest extends BaseTest{
         homePage.clickOpenAccountLink();
 
         OpenNewAccountPage openNewAccountPage = new OpenNewAccountPage(driver);
-        openNewAccountPage.open_new_account();
+        openNewAccountPage.open_new_account(1,1);
 
         AccountDetailsPage detailsPage = new AccountDetailsPage(driver);
 
