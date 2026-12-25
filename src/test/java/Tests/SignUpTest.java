@@ -13,7 +13,7 @@ public class SignUpTest extends BaseTest{
     @Test
     public void Valid_signup() {
         SignUpPage sp =new SignUpPage(driver);
-        sp.register("mohamed","mantawy","cairo","cairo","cairo",1323,0123451151,1231,"momomomo","123456","123456");
+        sp.register("mohamed","mantawy","cairo","cairo","cairo",1323,0123451151,1231,"momantawy","123456","123456");
        Assert.assertEquals(sp.SignUpSuccessAssert(),"Your account was created successfully. You are now logged in.","ERROR");
     }
 
@@ -66,10 +66,19 @@ public class SignUpTest extends BaseTest{
 
     @DataProvider (name = "validusers")
     public Object[][] valid_users(){
+
+
+        SignUpPage sp =new SignUpPage(driver);
+        sp.register("m","mo","aa","ama","aa",1323,012345,123133,"msasdasdado","123456","123456");
+         Thread.sleep(1000);
+       Assert.assertEquals(sp.SignUpSuccessAssert(),"Your account was created successfully. You are now logged in.","ERROR");
+
         return new Object[][]{
-                {"ahmed","khaled","cairo","cairo","cairo",1113,12333,150000,"ahaqwmed","123","123"},
-                {"jo","amr","cairo","cairo","cairo",1113,12333,150000,"ahmemkod","123","123"},
-                {"leo","messi","barca","barca","barca",10,10,10,"ahmqzxded","123","123"}
+
+                {"ahmed","khaled","cairo","cairo","cairo",1113,12333,150000,"ahmed","123","123"},
+                {"jo","amr","cairo","cairo","cairo",1113,12333,150000,"ahmed","123","123"},
+                {"leo","messi","barca","barca","barca",10,10,10,"ahmed","123","123"}
+
         } ;
     }
 
@@ -187,6 +196,7 @@ public class SignUpTest extends BaseTest{
     public void negativephone_number(){
         SignUpPage sp =new SignUpPage(driver);
          sp.register("mohamed","mantawy","cairo","cairo","cairo",1323,-100,1231,"cristiano","123456","123456");
+
     }
 
 
@@ -194,6 +204,8 @@ public class SignUpTest extends BaseTest{
     public void negative_ssn(){
         SignUpPage sp =new SignUpPage(driver);
         sp.register("mohamed","mantawy","cairo","cairo","cairo",1323,01010,-1500,"pedri","123456","123456");
+
+
     }
 
 }
