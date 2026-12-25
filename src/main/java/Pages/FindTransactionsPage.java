@@ -30,6 +30,8 @@ public class FindTransactionsPage extends BasePage {
     private WebElement amount;
     @FindBy (xpath = "//button[@id='findByAmount']")
     private WebElement findByAmount;
+    @FindBy (xpath = "//span[@id='transactionIdError']")
+    private WebElement transactionIdError;
 
 
     public FindTransactionsPage(WebDriver driver) {
@@ -53,9 +55,18 @@ public class FindTransactionsPage extends BasePage {
         toDate.sendKeys(actionToDate);
         findByDateRangeButton.click();
     }
-    public void transactionAmount(int actionAmount , int index){
+    public void transactionAmount(String actionAmount , int index){
         select.selectByIndex(index);
-        amount.sendKeys(String.valueOf(actionAmount));
+        amount.sendKeys(actionAmount);
         findByAmount.click();
     }
+
+    public void IdClick(){
+        findByIdButton.click();
+    }
+
+    public String transactionIdError(){
+        return transactionIdError.getText();
+    }
+
 }
