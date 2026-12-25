@@ -74,7 +74,4 @@ public class OpenNewAccountPage extends BasePage {
     }
 
 
-
-
-
 }
