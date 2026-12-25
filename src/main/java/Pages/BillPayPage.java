@@ -4,7 +4,7 @@ package Pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.Select;
 
 public class BillPayPage extends BasePage {
 
@@ -41,8 +41,11 @@ public class BillPayPage extends BasePage {
     @FindBy(xpath = "//*[@id=\"billpayForm\"]/form/table/tbody/tr[14]/td[2]/input")
     private WebElement SendPaymentButton;
 
-    public BillPayPage(WebDriver driver, WebDriverWait wait) {
-        super(driver, wait);
+    @FindBy(xpath = "//h1[@class='title']")
+    private WebElement ConfirmationMessage;
+
+    public BillPayPage(WebDriver driver) {
+        super(driver);
     }
 
     public void PayBill(String name, String address, String city,
@@ -60,6 +63,13 @@ public class BillPayPage extends BasePage {
         VerifyAccount.sendKeys(verifyAccount);
         Amount.sendKeys(amount);
 
+        Select accountSelect = new Select(FromAccount);
+        accountSelect.selectByIndex(0);
+
         SendPaymentButton.click();
+    }
+
+    public String getConfirmationMessage() {
+        return ConfirmationMessage.getText();
     }
 }

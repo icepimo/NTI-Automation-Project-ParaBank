@@ -21,7 +21,7 @@ public class UpdateProfileTest extends BaseTest {
         Thread.sleep(2000);
 
         // Update Profile
-        UpdateProfilePage updateProfile = new UpdateProfilePage(driver, wait);
+        UpdateProfilePage updateProfile = new UpdateProfilePage(driver);
 
         updateProfile.UpdateProfile(
                 "Mohamed",
