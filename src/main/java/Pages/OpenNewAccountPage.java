@@ -38,6 +38,8 @@ public class OpenNewAccountPage extends BasePage {
 
     @FindBy(xpath = "//*[@id=\"newAccountId\"]")
     private WebElement AccId;
+    @FindBy(xpath = "//td[@id='accountId']")
+    private WebElement AccId2;
     @FindBy(xpath = "//h1[normalize-space()='Account Details']")
     private WebElement DetailsAssert;
 
@@ -55,13 +57,16 @@ public class OpenNewAccountPage extends BasePage {
         Create_Btn.click();
         wait.until(ExpectedConditions.visibilityOf(AccId));
         AccId.click();
+        wait.until(ExpectedConditions.visibilityOf(AccId2));
 
 
     }
 
-    public String Get_Id(){
-        wait.until(ExpectedConditions.visibilityOf(AccId));
-        return AccId.getText();
+    public String Get_Id()  {
+
+        wait.until(ExpectedConditions.visibilityOf(AccId2));
+        wait.until(driver -> !AccId2.getText().trim().isEmpty());
+        return AccId2.getText().trim();
     }
 
     public String DetailsAssert(){
