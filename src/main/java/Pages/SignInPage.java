@@ -16,8 +16,8 @@ public class SignInPage extends BasePage {
     private WebElement signInButton;
 
     // The constructor that extends this var from the BasePage
-    public SignInPage(WebDriver driver , WebDriverWait wait) {
-        super(driver, wait);
+    public SignInPage(WebDriver driver) {
+        super(driver);
     }
     // The customer login to get this data for the signin and click to get to the home page
     public void customerLogin(String username, String pass) {

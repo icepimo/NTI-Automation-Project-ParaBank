@@ -2,10 +2,10 @@ package Pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.WebDriverWait;
+
 public class ForgetLoginPage extends BasePage {
-    public ForgetLoginPage(WebDriver driver, WebDriverWait wait)
-        { super(driver, wait);}
+    public ForgetLoginPage(WebDriver driver)
+        { super(driver);}
     @FindBy (xpath = "//a[normalize-space()='Forgot login info?']")
     WebElement forgetbt;
 
