@@ -43,21 +43,20 @@ public class OpenNewAccountPage extends BasePage {
     @FindBy(xpath = "//h1[normalize-space()='Account Details']")
     private WebElement DetailsAssert;
 
-
-    public void  open_new_account()  {
+    public void   open_new_account(int acctypeindex,int transferaccindex)  {
 
         Select s =new Select(Acctype_Dropdown);
-        s.selectByIndex(1);
-
-
+        s.selectByIndex(acctypeindex);
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(
                 By.cssSelector("#fromAccountId option"), 0));
        Select s1 = new Select(accnumber_Dropdown);
-       s1.selectByIndex(0);
+       s1.selectByIndex(transferaccindex);
         Create_Btn.click();
         wait.until(ExpectedConditions.visibilityOf(AccId));
+
         AccId.click();
         wait.until(ExpectedConditions.visibilityOf(AccId2));
+
 
 
     }
@@ -70,9 +69,11 @@ public class OpenNewAccountPage extends BasePage {
     }
 
     public String DetailsAssert(){
-
+        wait.until(ExpectedConditions.visibilityOf(DetailsAssert));
         return DetailsAssert.getText() ;
     }
+
+
 
 
 
