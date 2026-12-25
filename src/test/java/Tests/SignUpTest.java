@@ -1,7 +1,10 @@
 package Tests;
 
+
+import Pages.*;
 import Pages.SignUpPage;
 import org.openqa.selenium.support.FindBy;
+
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;

@@ -7,6 +7,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AccountsOverviewPage extends BasePage{
@@ -30,31 +31,53 @@ public class AccountsOverviewPage extends BasePage{
 
 
 
-  public   AccountsOverviewPage(WebDriver driver, WebDriverWait wait){
+  public   AccountsOverviewPage(WebDriver driver){
         super(driver);
     }
 
-    public void Columns_size(){
-        System.out.println(accountsOverviewColumns.size());
-    }
-    public void ROWS_size(){
-        System.out.println(accountsOverviewRows.size());
+    public String returnOverviewPageTitle(){
+        return accountsOverview.getText();
     }
 
-    public void Print_the_headers_of_the_table(){
+    public int Columns_size(){
+        return accountsOverviewColumns.size();
+    }
+
+    public int ROWS_size(){
+        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath("//*[@id='accountTable']/tbody/tr")));
+        return accountsOverviewRows.size();
+    }
+
+    public List<String> Print_the_headers_of_the_table() {
+        List<String> headers = new ArrayList<>();
+
         for (WebElement columns : accountsOverviewColumns) {
-            System.out.println(columns.getText());
+            headers.add(columns.getText());
         }
+
+        return headers;
     }
 
-    public void Print_the_rows_of_the_table(){
-        for (WebElement rows : accountsOverviewRows) {
-            for (WebElement cell : rows.findElements(By.tagName("td"))) {
-                System.out.println(cell.getText());
+    public List<List<String>> getTableData() {
+
+
+        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath("//*[@id='accountTable']/tbody/tr")));
+
+        List<List<String>> tableData = new ArrayList<>();
+
+        for (WebElement row : accountsOverviewRows) {
+
+            List<String> rowData = new ArrayList<>();
+
+            for (WebElement cell : row.findElements(By.tagName("td"))) {
+                rowData.add(cell.getText().trim());
             }
-            System.out.println("-----");
+
+            tableData.add(rowData);
         }
-  }
+
+        return tableData;
+    }
 
     public void clickFirstAccount(){
         wait.until(ExpectedConditions.elementToBeClickable(firstAccount)).click();
@@ -71,6 +94,17 @@ public class AccountsOverviewPage extends BasePage{
             }
         }
         throw new AssertionError("Account not found: " + accountNumber);
+    }
+
+    public List<String> getAccountData(String accountId) {
+
+        for (List<String> row : getTableData()) {
+            if (row.get(0).trim().equals(accountId)) {
+                return row;
+            }
+        }
+
+        throw new AssertionError("Account not found: " + accountId);
     }
 
  //   public void clickFirstAccount(){
