@@ -4,42 +4,37 @@ package Pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class UpdateProfilePage extends BasePage {
 
-    // Variables and Locators
-
-    @FindBy(xpath = "//*[@id=\"customer.firstName\"]")
+    @FindBy(name = "customer.firstName")
     private WebElement FirstName;
 
-    @FindBy(xpath = "//*[@id=\"customer.lastName\"]")
+    @FindBy(name = "customer.lastName")
     private WebElement LastName;
 
-    @FindBy(xpath = "//*[@id=\"customer.address.street\"]")
+    @FindBy(name = "customer.address.street")
     private WebElement Address;
 
-    @FindBy(xpath = "//*[@id=\"customer.address.city\"]")
+    @FindBy(name = "customer.address.city")
     private WebElement City;
 
-    @FindBy(xpath = "//*[@id=\"customer.address.state\"]")
+    @FindBy(name = "customer.address.state")
     private WebElement State;
 
-    @FindBy(xpath = "//*[@id=\"customer.address.zipCode\"]")
+    @FindBy(name = "customer.address.zipCode")
     private WebElement ZipCode;
 
-    @FindBy(xpath = "//*[@id=\"customer.phoneNumber\"]")
+    @FindBy(name = "customer.phoneNumber")
     private WebElement PhoneNumber;
 
-    @FindBy(xpath = "//*[@id=\"updateProfileForm\"]/form/table/tbody/tr[8]/td[2]/input")
-    private WebElement UpdateProfileButton;
+    @FindBy(xpath = "//*[@id='updateProfileForm']/form/table/tbody/tr[8]/td[2]/input")
+    private WebElement UpdateButton;
 
-    // Constructor
     public UpdateProfilePage(WebDriver driver) {
         super(driver);
     }
 
-    // Update Profile Method
     public void UpdateProfile(String FN, String LN, String ADD,
                               String CY, String ST, String ZIP, String PHONE) {
 
@@ -64,6 +59,34 @@ public class UpdateProfilePage extends BasePage {
         PhoneNumber.clear();
         PhoneNumber.sendKeys(PHONE);
 
-        UpdateProfileButton.click();
+        UpdateButton.click();
+    }
+
+    public String getFirstName() {
+        return FirstName.getAttribute("value");
+    }
+
+    public String getLastName() {
+        return LastName.getAttribute("value");
+    }
+
+    public String getAddress() {
+        return Address.getAttribute("value");
+    }
+
+    public String getCity() {
+        return City.getAttribute("value");
+    }
+
+    public String getState() {
+        return State.getAttribute("value");
+    }
+
+    public String getZipCode() {
+        return ZipCode.getAttribute("value");
+    }
+
+    public String getPhoneNumber() {
+        return PhoneNumber.getAttribute("value");
     }
 }
