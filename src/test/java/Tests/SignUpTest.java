@@ -68,11 +68,6 @@ public class SignUpTest extends BaseTest{
     public Object[][] valid_users(){
 
 
-        SignUpPage sp =new SignUpPage(driver);
-        sp.register("m","mo","aa","ama","aa",1323,012345,123133,"msasdasdado","123456","123456");
-
-       Assert.assertEquals(sp.SignUpSuccessAssert(),"Your account was created successfully. You are now logged in.","ERROR");
-
         return new Object[][]{
 
                 {"ahmed","khaled","cairo","cairo","cairo",1113,12333,150000,"ahmed","123","123"},
