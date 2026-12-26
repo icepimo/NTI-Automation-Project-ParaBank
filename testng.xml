@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true" name="E:/NTI Testing/Automation/Para_Bank">
+        <classes><class name="Tests.AccountDetailsTest">
+            <methods><include name="VerifyAccountDetails"/>
+                <include name="VerifyNewAccountHasZeroTransactionRows"/>
+                <include name="VerifyJanuaryFilterReturnsNoTransactions"/>
+                <include name="VerifyCreditFilterReturnsNoTransactions"/>
+                <include name="VerifyTransactionDate"/>
+                <include name="VerifyCreditAmount"/>
+                <include name="VerifyDebitAmount"/>
+            </methods></class><class name="Tests.AccountOverviewTest"><methods>
+            <include name="AccountOverviewTest"/>
+            <include name="findTheNumberOfAccountsInTheTable"/>
+            <include name="findTheHeadersTitles"/>
+            <include name="VerifyThatTheNewAccountIsAdded"/>
+            <include name="VerifyThatTheNewAccountIsUpdated"/>
+            <include name="VerifyTheNewAccountBalance"/>
+            <include name="VerifyTheNewAccountAvailableAmount"/>
+        </methods></class><class name="Tests.BillPayTest">
+            <methods><include name="BillPayWithValidData"/>
+            </methods></class><class name="Tests.FindTransactionTest">
+            <methods><include name="FindIDInvalid"/><include name="FindIDEmpty"/>
+                <include name="FindIDValid"/></methods>
+        </class><class name="Tests.ForgetLoginTest">
+            <methods><include name="validforget"/>
+            </methods></class><class name="Tests.LoanTest">
+            <methods><include name="requestLoan"/></methods>
+        </class><class name="Tests.OpenNewAccountTest">
+            <methods><include name="ValidNewSavingAccountTest"/>
+                <include name="ValidNewCheckingAccountTest"/>
+                <include name="multipleAccountsforsameUserName"/>
+            </methods></class><class name="Tests.SignInTest"><methods>
+            <include name="SignInCasesInvalid"/>
+            <include name="SignInCasesInvalidBlank"/>
+            <include name="SignInCasesValid"/>
+        </methods></class><class name="Tests.SignUpTest">
+            <methods><include name="Valid_signup"/>
+                <include name="Empty_all_data"/>
+                <include name="Empty_First_Name"/>
+                <include name="Empty_Last_Name"/>
+                <include name="Empty_Address"/>
+                <include name="Empty_City"/>
+                <include name="Empty_State"/>
+                <include name="not_matched_password"/>
+                <include name="Valid_users"/>
+                <include name="Special_Characters_inFNA"/>
+                <include name="Special_Characters_inLNA"/>
+                <include name="Arabic_Username"/>
+                <include name="Only_Space_in_All_Fields"/>
+                <include name="OnlySpace_Password"/>
+                <include name="WeakPassword"/>
+                <include name="Arabic_Password"/>
+                <include name="smallphonenumber__Invalid"/>
+                <include name="Text_in_phonenumber"/>
+                <include name="Text_in_Ssn"/>
+                <include name="Already_existsUsername"/>
+                <include name="empty_confirmed_password"/>
+                <include name="bigUsername"/>
+                <include name="negativephone_number"/>
+                <include name="negative_ssn"/>
+            </methods></class>
+            <class name="Tests.TransactionDetailsTest"><methods>
+                <include name="VerifyTransactionDetails"/>
+            </methods>
+            </class>
+            <class name="Tests.TransferFundsTest"><methods>
+                <include name="FundsValid"/>
+                <include name="FundsEmpty"/>
+                <include name="FundsInvalid"/>
+            </methods></class>
+            <class name="Tests.UpdateProfileTest"><methods>
+                <include name="UpdateProfileTest"/></methods></class></classes></test></suite>
