@@ -8,8 +8,8 @@ import org.testng.annotations.Test;
 
 public class BillPayTest extends BaseTest {
 
+    // Login Helper
     public void Login() {
-
         SignInPage signIn = new SignInPage(driver);
         signIn.customerLogin("mmmmmm", "123456");
 
@@ -35,7 +35,7 @@ public class BillPayTest extends BaseTest {
 
         Assert.assertEquals(
                 billPay.getConfirmationMessage(),
-                "Bill Payment Service"
+                "Bill Payment Complete"
         );
     }
 
@@ -52,7 +52,7 @@ public class BillPayTest extends BaseTest {
                 "123456", "123456", "25.50");
 
         Assert.assertEquals(billPay.getConfirmationMessage(),
-                "Bill Payment Service");
+                "Bill Payment Complete");
     }
 
     // TC03: Small Amount
@@ -68,7 +68,7 @@ public class BillPayTest extends BaseTest {
                 "123456", "123456", "1");
 
         Assert.assertEquals(billPay.getConfirmationMessage(),
-                "Bill Payment Service");
+                "Bill Payment Complete");
     }
 
     // TC04: Large Amount
@@ -84,7 +84,7 @@ public class BillPayTest extends BaseTest {
                 "123456", "123456", "100");
 
         Assert.assertEquals(billPay.getConfirmationMessage(),
-                "Bill Payment Service");
+                "Bill Payment Complete");
     }
 
     // TC05: Different Payee
@@ -100,7 +100,7 @@ public class BillPayTest extends BaseTest {
                 "654321", "654321", "30");
 
         Assert.assertEquals(billPay.getConfirmationMessage(),
-                "Bill Payment Service");
+                "Bill Payment Complete");
     }
 
     // TC06: Verify Payee Name
@@ -116,7 +116,8 @@ public class BillPayTest extends BaseTest {
                 "123456", "123456", "50");
 
         Assert.assertTrue(
-                driver.getPageSource().contains("Ahmed")
+                driver.getPageSource().contains("Ahmed"),
+                "Payee name was not found in confirmation page"
         );
     }
 
@@ -133,7 +134,8 @@ public class BillPayTest extends BaseTest {
                 "123456", "123456", "75");
 
         Assert.assertTrue(
-                driver.getPageSource().contains("75")
+                driver.getPageSource().contains("75"),
+                "Payment amount was not found in confirmation page"
         );
     }
 
@@ -149,8 +151,9 @@ public class BillPayTest extends BaseTest {
                 "Giza", "12511", "01012345678",
                 "123456", "123456", "40");
 
-        Assert.assertTrue(
-                driver.getPageSource().contains("Bill Payment Service")
+        Assert.assertEquals(
+                billPay.getConfirmationMessage(),
+                "Bill Payment Complete"
         );
     }
 

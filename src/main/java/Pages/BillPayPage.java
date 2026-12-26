@@ -83,7 +83,6 @@ public class BillPayPage extends BasePage {
         Select accountSelect = new Select(FromAccount);
         accountSelect.selectByIndex(0);
 
-        // Print field values before submitting
         System.out.println("========== BILL PAYMENT DATA ==========");
         System.out.println("Payee Name: " + PayeeName.getAttribute("value"));
         System.out.println("Address: " + Address.getAttribute("value"));

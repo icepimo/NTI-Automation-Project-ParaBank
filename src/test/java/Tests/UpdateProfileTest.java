@@ -9,7 +9,6 @@ import org.testng.annotations.Test;
 public class UpdateProfileTest extends BaseTest {
 
     private void Login() {
-
         SignInPage signIn = new SignInPage(driver);
         signIn.customerLogin("mmmmmm", "123456");
 
@@ -137,8 +136,6 @@ public class UpdateProfileTest extends BaseTest {
         System.out.println(
                 driver.findElement(org.openqa.selenium.By.tagName("body")).getText()
         );
-
-        // Check the actual website behavior before deciding the final assertion.
     }
 
     // TC10: Verify profile data after refreshing the page

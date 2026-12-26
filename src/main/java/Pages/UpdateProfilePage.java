@@ -31,6 +31,9 @@ public class UpdateProfilePage extends BasePage {
     @FindBy(xpath = "//*[@id='updateProfileForm']/form/table/tbody/tr[8]/td[2]/input")
     private WebElement UpdateButton;
 
+
+    // Constructor
+
     public UpdateProfilePage(WebDriver driver) {
         super(driver);
     }
